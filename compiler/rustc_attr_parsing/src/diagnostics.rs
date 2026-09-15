@@ -2393,3 +2393,10 @@ pub(crate) struct RemovedLint {
     pub name: LintName,
     pub reason: String,
 }
+
+#[derive(Diagnostic)]
+#[diag("the `btf_relocatable` attribute can only be used on BPF architecture")]
+pub(crate) struct BtfRelocatableOnNonBpfArch {
+    #[primary_span]
+    pub span: Span,
+}

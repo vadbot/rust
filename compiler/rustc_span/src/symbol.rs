@@ -592,6 +592,8 @@ symbols! {
         breg,
         bridge,
         bswap,
+        btf_relocatable,
+        btf_relocations,
         built,
         bundle,
         c_buffer_length,
