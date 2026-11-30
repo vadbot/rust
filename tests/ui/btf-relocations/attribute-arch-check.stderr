@@ -21,6 +21,8 @@ error: the `btf_relocatable` attribute cannot be used on enums
    |
 LL | #[btf_relocatable]
    |   ^^^^^^^^^^^^^^^
+...
+LL | enum InvalidEnum {
    |
    = help: the `btf_relocatable` attribute can be applied to structs and unions
 
@@ -35,6 +37,8 @@ error: the `btf_relocatable` attribute cannot be used on functions
    |
 LL | #[btf_relocatable]
    |   ^^^^^^^^^^^^^^^
+...
+LL | fn invalid_function() {}
    |
    = help: the `btf_relocatable` attribute can only be applied to data types
 
@@ -49,6 +53,8 @@ error: the `btf_relocatable` attribute cannot be used on traits
    |
 LL | #[btf_relocatable]
    |   ^^^^^^^^^^^^^^^
+...
+LL | trait InvalidTrait {}
    |
    = help: the `btf_relocatable` attribute can only be applied to data types
 

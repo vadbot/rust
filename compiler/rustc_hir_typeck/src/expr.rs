@@ -2475,6 +2475,21 @@ impl<'a, 'tcx> FnCtxt<'a, 'tcx> {
                     return ControlFlow::Break(Ty::new_error(self.tcx(), guar));
                 }
 
+                if find_attr!(self.tcx, base_def.did(), BtfRelocatable(..)) {
+                    let guar = self
+                        .dcx()
+                        .struct_span_err(
+                            expr.span,
+                            "cannot access fields of a `btf_relocatable` type directly",
+                        )
+                        .with_span_label(
+                            field.span,
+                            "direct field access is forbidden for BTF-relocatable types",
+                        )
+                        .emit_err();
+                    return ControlFlow::Break(Ty::new_error(self.tcx(), guar));
+                }
+
                 let (ident, def_scope) =
                     self.tcx.adjust_ident_and_get_scope(field, base_def.did(), self.mod_id);
 
@@ -2980,6 +2995,16 @@ impl<'a, 'tcx> FnCtxt<'a, 'tcx> {
                     continue;
                 }
                 ty::Adt(container_def, args) => {
+                    if find_attr!(self.tcx, container_def.did(), BtfRelocatable(..)) {
+                        let mut err = self.dcx().struct_span_err(
+                            expr.span,
+                            "cannot use `offset_of!` with a `btf_relocatable` type",
+                        );
+                        err.span_label(field.span, "this field requires BTF relocation");
+                        err.emit();
+                        break;
+                    }
+
                     let (ident, def_scope) = self.tcx.adjust_ident_and_get_scope(
                         field,
                         container_def.did(),
