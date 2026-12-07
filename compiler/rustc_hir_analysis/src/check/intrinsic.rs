@@ -770,6 +770,19 @@ pub(crate) fn check_intrinsic_type(
 
         sym::return_address => (0, 0, vec![], Ty::new_imm_ptr(tcx, tcx.types.unit)),
 
+        sym::btf_field_byte_offset => (1, 0, vec![Ty::new_imm_ptr(tcx, param(0))], tcx.types.u32),
+        sym::btf_field_byte_size => (1, 0, vec![Ty::new_imm_ptr(tcx, param(0))], tcx.types.u32),
+        sym::btf_field_exists => (1, 0, vec![Ty::new_imm_ptr(tcx, param(0))], tcx.types.bool),
+        sym::btf_preserve_array_access_index => {
+            (2, 2, vec![Ty::new_imm_ptr(tcx, param(0))], Ty::new_imm_ptr(tcx, param(1)))
+        }
+        sym::btf_preserve_struct_access_index => {
+            (2, 1, vec![Ty::new_imm_ptr(tcx, param(0))], Ty::new_imm_ptr(tcx, param(1)))
+        }
+        sym::btf_preserve_union_access_index => {
+            (2, 1, vec![Ty::new_imm_ptr(tcx, param(0))], Ty::new_imm_ptr(tcx, param(1)))
+        }
+
         other => {
             tcx.dcx().emit_err(UnrecognizedIntrinsicFunction { span, name: other });
             return;

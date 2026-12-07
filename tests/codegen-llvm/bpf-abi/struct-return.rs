@@ -3,7 +3,7 @@
 //@[bpfel] compile-flags: --target=bpfel-unknown-none
 //@[bpfeb] compile-flags: --target=bpfeb-unknown-none
 //@ needs-llvm-components: bpf
-//@ compile-flags: -Copt-level=3 -Cno-prepopulate-passes
+//@ compile-flags: -Copt-level=3 -Cno-prepopulate-passes -Zbuild-std=core
 //@ min-llvm-version: 23
 #![feature(no_core)]
 #![no_core]

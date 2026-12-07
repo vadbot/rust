@@ -85,8 +85,8 @@ pub mod arch {
     #[doc(cfg(any(target_arch = "riscv32")))]
     #[unstable(feature = "riscv_ext_intrinsics", issue = "114544")]
     pub mod riscv32 {
-        pub use crate::core_arch::riscv_shared::*;
         pub use crate::core_arch::riscv32::*;
+        pub use crate::core_arch::riscv_shared::*;
     }
 
     /// Platform-specific intrinsics for the `riscv64` platform.
@@ -299,8 +299,8 @@ pub mod arch {
     #[doc(cfg(target_arch = "loongarch32"))]
     #[unstable(feature = "stdarch_loongarch", issue = "117427")]
     pub mod loongarch32 {
-        pub use crate::core_arch::loongarch_shared::*;
         pub use crate::core_arch::loongarch32::*;
+        pub use crate::core_arch::loongarch_shared::*;
     }
 
     /// Platform-specific intrinsics for the `loongarch64` platform.
@@ -311,9 +311,9 @@ pub mod arch {
     #[stable(feature = "stdarch_loongarch64", since = "1.101.0")]
     pub mod loongarch64 {
         #[stable(feature = "stdarch_loongarch64", since = "1.101.0")]
-        pub use crate::core_arch::loongarch_shared::*;
-        #[stable(feature = "stdarch_loongarch64", since = "1.101.0")]
         pub use crate::core_arch::loongarch64::*;
+        #[stable(feature = "stdarch_loongarch64", since = "1.101.0")]
+        pub use crate::core_arch::loongarch_shared::*;
     }
 
     /// Platform-specific intrinsics for the `s390x` platform.
@@ -337,6 +337,14 @@ pub mod arch {
     #[unstable(feature = "stdarch_hexagon", issue = "151523")]
     pub mod hexagon {
         pub use crate::core_arch::hexagon::*;
+    }
+
+    ///
+    #[cfg(any(target_arch = "bpf", doc))]
+    #[doc(cfg(target_arch = "bpf"))]
+    #[unstable(feature = "stdarch_bpf", issue = "9001")]
+    pub mod bpf {
+        pub use crate::core_arch::bpf::*;
     }
 }
 
@@ -401,3 +409,7 @@ mod s390x;
 #[cfg(any(target_arch = "hexagon", doc))]
 #[doc(cfg(target_arch = "hexagon"))]
 mod hexagon;
+
+#[cfg(any(target_arch = "bpf", doc))]
+#[doc(cfg(target_arch = "bpf"))]
+mod bpf;
